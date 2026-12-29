@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ML-10 | Fault Monitoring & Inspection Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">M</div>
+        <div><strong>ML-10</strong><span>PROJECT CONSOLE</span></div>
+      </div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav>
+        <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
+        <a class="nav-link" href="#timeline"><span>◷</span> Fault Timeline</a>
+        <a class="nav-link" href="#ledger"><span>▤</span> Feature Ledger</a>
+        <a class="nav-link" href="#baseline"><span>⌁</span> Baseline & Metrics</a>
+        <a class="nav-link" href="#schedule"><span>◷</span> Cost Schedule</a>
+        <a class="nav-link" href="#analysis"><span>⌕</span> Error Analysis</a>
+        <a class="nav-link" href="#inspection"><span>◫</span> Inspection</a>
+        <a class="nav-link" href="#submission"><span>▣</span> Submission Files</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-card"><span class="pulse"></span><div><b>Demo environment</b><small>Sample data loaded</small></div></div>
+        <div class="profile"><div class="avatar">ST</div><div><b>Student Team</b><small>Project workspace</small></div><span>•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb">Projects <span>/</span> <b>ML-10 Dashboard</b></div>
+        <div class="top-actions"><span class="live-dot"></span><span class="top-status">Demo data</span><button class="btn btn-outline" id="exportTop">↓ Export CSV</button></div>
+      </header>
+
+      <section class="page" id="overview">
+        <div class="page-heading">
+          <div><div class="eyebrow">STUDENT PROJECT · ML-10</div><h1>Fault Monitoring Dashboard</h1><p>Track fault labels, feature availability, model performance and inspection activity in one place.</p></div>
+          <button class="btn btn-primary" id="addEventBtn">＋ Add event</button>
+        </div>
+
+        <div class="notice"><span>ⓘ</span><div><b>Prototype dashboard</b><p>All values shown are illustrative sample data. Replace them with your project dataset before final submission.</p></div><button id="dismissNotice" aria-label="Dismiss">×</button></div>
+
+        <div class="section-head"><div><h2>Project overview</h2><p>Snapshot of the current monitoring workspace</p></div><span class="date-chip">● Updated just now</span></div>
+        <div class="kpi-grid">
+          <article class="kpi-card"><div class="kpi-top"><span>Fault events</span><span class="kpi-icon purple">⚑</span></div><strong id="faultCount">128</strong><small><em>+8.4%</em> vs previous period</small><div class="spark purple-line"></div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Feature availability</span><span class="kpi-icon cyan">▤</span></div><strong>96.8%</strong><small><em>+1.2%</em> availability rate</small><div class="progress"><i style="width:96.8%"></i></div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Baseline accuracy</span><span class="kpi-icon green">◎</span></div><strong>94.2%</strong><small><em>+2.1%</em> from baseline</small><div class="progress green-progress"><i style="width:94.2%"></i></div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Open inspections</span><span class="kpi-icon orange">⌕</span></div><strong id="openCount">06</strong><small><em class="warning-text">Needs review</em> pending checks</small><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel chart-panel" id="timeline">
+            <div class="panel-heading"><div><h3>Fault-label timeline</h3><p>Event distribution across recent periods</p></div><select id="timelineRange"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></div>
+            <div class="chart-wrap"><canvas id="faultChart"></canvas></div>
+            <div class="legend"><span><i class="legend-dot purple-bg"></i>Critical</span><span><i class="legend-dot cyan-bg"></i>Warning</span><span><i class="legend-dot green-bg"></i>Normal</span></div>
+          </article>
+          <article class="panel" id="baseline">
+            <div class="panel-heading"><div><h3>Baseline performance</h3><p>Model evaluation snapshot</p></div><span class="tag tag-green">Stable</span></div>
+            <div class="score"><div><strong>94.2<span>%</span></strong><small>Overall accuracy</small></div><div class="score-ring"><span>94<small>%</small></span></div></div>
+            <div class="metric-row"><span>Precision</span><b>92.6%</b><div class="thin-track"><i style="width:92.6%"></i></div></div>
+            <div class="metric-row"><span>Recall</span><b>90.8%</b><div class="thin-track"><i style="width:90.8%"></i></div></div>
+            <div class="metric-row"><span>F1 score</span><b>91.7%</b><div class="thin-track"><i style="width:91.7%"></i></div></div>
+          </article>
+        </div>
+
+        <div class="content-grid lower-grid">
+          <article class="panel" id="ledger">
+            <div class="panel-heading"><div><h3>Feature availability ledger</h3><p>Availability status of monitored inputs</p></div><a href="#ledgerTable" class="text-link">View ledger ↗</a></div>
+            <div class="feature-list">
+              <div class="feature"><span class="feature-symbol cyan">T</span><div class="feature-info"><b>Temperature sensor</b><small>Last checked 2 min ago</small></div><span class="tag tag-green">Available</span></div>
+              <div class="feature"><span class="feature-symbol purple">V</span><div class="feature-info"><b>Vibration signal</b><small>Last checked 4 min ago</small></div><span class="tag tag-green">Available</span></div>
+              <div class="feature"><span class="feature-symbol orange">P</span><div class="feature-info"><b>Pressure reading</b><small>Last checked 8 min ago</small></div><span class="tag tag-orange">Delayed</span></div>
+              <div class="feature"><span class="feature-symbol blue">F</span><div class="feature-info"><b>Flow-rate input</b><small>Last checked 1 min ago</small></div><span class="tag tag-green">Available</span></div>
+            </div>
+          </article>
+          <article class="panel" id="schedule">
+            <div class="panel-heading"><div><h3>Cost-sensitive schedule</h3><p>Illustrative inspection priorities</p></div><span class="tag tag-blue">This week</span></div>
+            <div class="schedule-list">
+              <div class="schedule-item"><div class="schedule-date"><b>28</b><small>DEC</small></div><div class="schedule-info"><b>Review critical fault labels</b><small>High priority · 30 min</small></div><span class="priority high">High</span></div>
+              <div class="schedule-item"><div class="schedule-date"><b>29</b><small>DEC</small></div><div class="schedule-info"><b>Validate sensor availability</b><small>Medium priority · 45 min</small></div><span class="priority medium">Medium</span></div>
+              <div class="schedule-item"><div class="schedule-date"><b>30</b><small>DEC</small></div><div class="schedule-info"><b>Compare baseline metrics</b><small>Low priority · 20 min</small></div><span class="priority low">Low</span></div>
+            </div>
+          </article>
+        </div>
+
+        <article class="panel table-panel" id="analysis">
+          <div class="panel-heading table-heading"><div><h3>Error analysis & recent events</h3><p>Review sample events and their current status</p></div><div class="table-tools"><input id="searchInput" type="search" placeholder="Search events..." /><select id="statusFilter"><option value="all">All statuses</option><option value="Critical">Critical</option><option value="Warning">Warning</option><option value="Normal">Normal</option></select></div></div>
+          <div class="table-scroll"><table id="eventsTable"><thead><tr><th>EVENT ID</th><th>FAULT LABEL</th><th>FEATURE</th><th>CONFIDENCE</th><th>STATUS</th><th>DATE</th></tr></thead><tbody id="eventRows"></tbody></table></div>
+          <div class="table-footer"><span id="tableCount">Showing 5 sample events</span><button class="text-link" id="showAllBtn">Show all events ↓</button></div>
+        </article>
+
+        <article class="panel inspection-panel" id="inspection">
+          <div class="panel-heading"><div><h3>Inspection dashboard</h3><p>Track review progress and verification checkpoints</p></div><span class="tag tag-orange">6 pending</span></div>
+          <div class="inspection-grid">
+            <div class="inspection-stat"><div class="inspection-icon green">✓</div><div><b>18</b><small>Completed checks</small></div></div>
+            <div class="inspection-stat"><div class="inspection-icon orange">◷</div><div><b>06</b><small>Pending checks</small></div></div>
+            <div class="inspection-stat"><div class="inspection-icon purple">↻</div><div><b>02</b><small>Re-check required</small></div></div>
+            <div class="inspection-stat"><div class="inspection-icon cyan">▣</div><div><b>26</b><small>Total checkpoints</small></div></div>
+          </div>
+          <div class="checkpoint"><div><b>Verification progress</b><span>69% complete</span></div><div class="wide-progress"><i style="width:69%"></i></div></div>
+        </article>
+
+        <article class="panel submission-panel" id="submission">
+          <div class="panel-heading"><div><h3>Required submission artifacts</h3><p>Track the files listed in the project SRS</p></div><span class="tag tag-blue">Submission checklist</span></div>
+          <div class="artifact-grid">
+            <label><input type="checkbox"> SRS.pdf</label>
+            <label><input type="checkbox"> final_report.pdf</label>
+            <label><input type="checkbox"> README.md</label>
+            <label><input type="checkbox"> requirements.txt / environment.yml</label>
+            <label><input type="checkbox"> Source code</label>
+            <label><input type="checkbox"> data/source manifest</label>
+            <label><input type="checkbox"> Results table</label>
+            <label><input type="checkbox"> Acceptance-test evidence</label>
+            <label><input type="checkbox"> 3–5 minute demonstration</label>
+          </div>
+          <div class="review-note"><b>Final review / verification</b><p>Record student/team, mentor, date, checkpoint approval (CP-1 to CP-5), and whether revision is required before final sign-off.</p></div>
+        </article>
+        <footer>CYBERNAUT EDTECH <span>·</span> STUDENT PROJECT SRS <span>·</span> ML-10 <span class="footer-right">Prototype UI · Replace sample data before submission</span></footer>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="eventModal">
+    <div class="modal">
+      <div class="modal-head"><div><h3>Add fault event</h3><p>Add a new event to the demo table</p></div><button id="closeModal" class="close-btn">×</button></div>
+      <form id="eventForm">
+        <label>Fault label<select id="newLabel" required><option>Critical</option><option>Warning</option><option>Normal</option></select></label>
+        <label>Feature<input id="newFeature" placeholder="e.g. Temperature sensor" required /></label>
+        <label>Confidence (%)<input id="newConfidence" type="number" min="0" max="100" value="90" required /></label>
+        <button class="btn btn-primary full-btn" type="submit">Add event</button>
+      </form>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
